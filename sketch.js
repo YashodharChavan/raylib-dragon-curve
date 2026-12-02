@@ -1,7 +1,7 @@
 const r = require("raylib");
 const g = require("./geometry");
 
-function setup() {
+const setup = () => {
     const world = {
         windowWidth: 900,
         windowHeight: 900,
@@ -24,20 +24,20 @@ function setup() {
     r.SetTargetFPS(60);
 
     return world;
-}
+};
 
-function isRunning() {
+const isRunning = () => {
     return !r.WindowShouldClose();
-}
+};
 
-function generateTurnArray(depth) {
+const generateTurnArray = (depth) => {
     let turnArray = [0];
-    
+
     for (let i = 0; i < depth; i++) {
         const nextTurnArray = [];
         let leftAngle = 45;
         let rightAngle = -45;
-        
+
         for (let j = 0; j < turnArray.length; j++) {
             nextTurnArray.push(turnArray[j] + leftAngle);
             nextTurnArray.push(turnArray[j] + rightAngle);
@@ -48,9 +48,9 @@ function generateTurnArray(depth) {
     }
 
     return turnArray;
-}
+};
 
-function detectZoom(world) {
+const detectZoom = (world) => {
     const wheel = r.GetMouseWheelMove();
     if (wheel === 0) return;
 
@@ -75,9 +75,9 @@ function detectZoom(world) {
     };
 
     world.scale = newScale;
-}
+};
 
-function drawDragonCurve(world) {
+const drawDragonCurve = (world) => {
     let start = world.origin;
     const segmentLength = world.length * world.scale;
 
@@ -90,9 +90,9 @@ function drawDragonCurve(world) {
         r.DrawLineEx(start, end, 3, r.WHITE);
         start = end;
     }
-}
+};
 
-function draw(world) {
+const draw = (world) => {
     r.BeginDrawing();
     r.ClearBackground(r.BLACK);
 
@@ -100,13 +100,13 @@ function draw(world) {
     detectZoom(world);
 
     r.EndDrawing();
-}
+};
 
-function update(world) {}
+const update = (world) => {};
 
-function tearDown() {
+const tearDown = () => {
     r.CloseWindow();
-}
+};
 
 module.exports = {
     setup,
